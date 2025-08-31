@@ -1,0 +1,264 @@
+/* Popup styles for ZapName extension */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    width: 400px;
+    min-height: 500px;
+}
+
+.container {
+    padding: 16px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+header p {
+    margin: 4px 0 0;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.add-hotkey-section {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.add-hotkey-section h2 {
+    margin: 0 0 16px;
+    font-size: 16px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#hotkeyInput {
+    padding: 10px 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+#hotkeyInput:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+}
+
+.separator {
+    text-align: center;
+    font-size: 18px;
+    color: #6c757d;
+    font-weight: bold;
+}
+
+#expandedTextInput {
+    padding: 10px 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 60px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+#expandedTextInput:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+}
+
+.save-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+}
+
+.save-btn:hover {
+    background-color: #0056b3;
+}
+
+.save-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    text-align: center;
+    display: none;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.recent-hotkeys {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.recent-hotkeys h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.hotkey-list {
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.hotkey-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.hotkey-item:last-child {
+    border-bottom: none;
+}
+
+.hotkey-info {
+    flex: 1;
+}
+
+.hotkey-name {
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: 13px;
+}
+
+.hotkey-text {
+    color: #6c757d;
+    font-size: 12px;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.delete-btn:hover {
+    background-color: #f8d7da;
+}
+
+.no-hotkeys {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: 2px solid #007bff;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.action-btn.secondary {
+    background-color: white;
+    color: #007bff;
+}
+
+.action-btn.secondary:hover {
+    background-color: #f8f9fa;
+}
+
+.shortcuts-info {
+    background-color: #e9ecef;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #495057;
+}
+
+.shortcuts-info p {
+    margin: 4px 0;
+}
+
+.shortcuts-info p:first-child {
+    margin-top: 0;
+    font-weight: 600;
+}
+
+.shortcuts-info p:last-child {
+    margin-bottom: 0;
+}

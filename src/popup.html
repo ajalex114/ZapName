@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZapName - Text Expander</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ZapName</h1>
+            <p>Quick Text Expansion</p>
+        </header>
+
+        <div class="add-hotkey-section">
+            <h2>Add New Hotkey</h2>
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="hotkeyInput" 
+                    placeholder="hotkey" 
+                    maxlength="50"
+                    autocomplete="off"
+                >
+                <span class="separator">→</span>
+                <textarea 
+                    id="expandedTextInput" 
+                    placeholder="expanded text"
+                    rows="2"
+                ></textarea>
+            </div>
+            <button id="saveButton" class="save-btn">Save</button>
+            <div id="message" class="message"></div>
+        </div>
+
+        <div class="recent-hotkeys">
+            <h3>Recent Hotkeys</h3>
+            <div id="recentList" class="hotkey-list">
+                <p class="no-hotkeys">No hotkeys added yet</p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="manageButton" class="action-btn">Manage All Hotkeys</button>
+            <button id="helpButton" class="action-btn secondary">Help</button>
+        </div>
+
+        <div class="shortcuts-info">
+            <p><strong>Shortcuts:</strong></p>
+            <p>Ctrl+Shift+Z - Open extension</p>
+            <p>Ctrl+Shift+A - Add from selection</p>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

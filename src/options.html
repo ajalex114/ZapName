@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZapName - Manage Hotkeys</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ZapName - Text Expander</h1>
+            <p>Manage your hotkeys and settings</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="hotkeys">Hotkeys</button>
+            <button class="tab-btn" data-tab="settings">Settings</button>
+            <button class="tab-btn" data-tab="export">Export/Import</button>
+            <button class="tab-btn" data-tab="stats">Statistics</button>
+        </div>
+
+        <!-- Hotkeys Tab -->
+        <div id="hotkeys-tab" class="tab-content active">
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search hotkeys..." />
+                    <button id="clearSearch">×</button>
+                </div>
+                <button id="addHotkeyBtn" class="btn-primary">Add New Hotkey</button>
+            </div>
+
+            <div class="stats-summary">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalHotkeys">0</span>
+                    <span class="stat-label">Total Hotkeys</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="recentlyUsed">0</span>
+                    <span class="stat-label">Recently Used</span>
+                </div>
+            </div>
+
+            <div class="hotkeys-container">
+                <div id="hotkeysList" class="hotkeys-list">
+                    <div class="no-hotkeys">No hotkeys found</div>
+                </div>
+            </div>
+
+            <!-- Add/Edit Modal -->
+            <div id="hotkeyModal" class="modal">
+                <div class="modal-content">
+                    <h3 id="modalTitle">Add New Hotkey</h3>
+                    <div class="form-group">
+                        <label for="modalHotkey">Hotkey:</label>
+                        <input type="text" id="modalHotkey" placeholder="Enter hotkey..." maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalExpanded">Expanded Text:</label>
+                        <textarea id="modalExpanded" placeholder="Enter expanded text..." rows="4"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="modalSave" class="btn-primary">Save</button>
+                        <button id="modalCancel" class="btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings-tab" class="tab-content">
+            <div class="settings-section">
+                <h3>General Settings</h3>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="enableSounds"> 
+                        Enable sound feedback when hotkey is expanded
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="enableNotifications"> 
+                        Show notifications when hotkey is expanded
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="caseSensitive"> 
+                        Case sensitive hotkeys
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Trigger Settings</h3>
+                <div class="setting-item">
+                    <label for="triggerKeys">Trigger expansion with:</label>
+                    <select id="triggerKeys">
+                        <option value="space">Space key</option>
+                        <option value="tab">Tab key</option>
+                        <option value="both">Space or Tab key</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Keyboard Shortcuts</h3>
+                <div class="shortcuts-info">
+                    <p><strong>Open Extension:</strong> Ctrl+Shift+Z (Cmd+Shift+Z on Mac)</p>
+                    <p><strong>Add from Selection:</strong> Ctrl+Shift+A (Cmd+Shift+A on Mac)</p>
+                    <p><em>To change these shortcuts, go to Chrome Extensions > Keyboard Shortcuts</em></p>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button id="saveSettings" class="btn-primary">Save Settings</button>
+                <button id="resetSettings" class="btn-secondary">Reset to Defaults</button>
+            </div>
+        </div>
+
+        <!-- Export/Import Tab -->
+        <div id="export-tab" class="tab-content">
+            <div class="export-section">
+                <h3>Export Hotkeys</h3>
+                <p>Export all your hotkeys to a JSON file for backup or sharing.</p>
+                <button id="exportBtn" class="btn-primary">Export Hotkeys</button>
+            </div>
+
+            <div class="import-section">
+                <h3>Import Hotkeys</h3>
+                <p>Import hotkeys from a previously exported JSON file.</p>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+                <button id="importBtn" class="btn-secondary">Choose File to Import</button>
+                <div id="importStatus" class="status-message"></div>
+            </div>
+
+            <div class="danger-section">
+                <h3>Danger Zone</h3>
+                <p>These actions cannot be undone.</p>
+                <button id="clearAllBtn" class="btn-danger">Clear All Hotkeys</button>
+            </div>
+        </div>
+
+        <!-- Statistics Tab -->
+        <div id="stats-tab" class="tab-content">
+            <div class="stats-section">
+                <h3>Usage Statistics</h3>
+                <div id="statsContent">
+                    <div class="stat-card">
+                        <h4>Total Expansions</h4>
+                        <span class="big-number" id="totalExpansions">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Characters Saved</h4>
+                        <span class="big-number" id="charsSaved">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Most Used Hotkey</h4>
+                        <span class="big-text" id="mostUsed">None</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div id="recentActivity">
+                    <p>No recent activity</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>
